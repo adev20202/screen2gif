@@ -120,6 +120,18 @@
   <metadata name="toolStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>
+  <metadata name="timerCapture.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>122, 17</value>
+  </metadata>
+  <metadata name="saveFileDialog.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>224, 17</value>
+  </metadata>
+  <metadata name="PreStart.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>353, 17</value>
+  </metadata>
+  <metadata name="cursorTimer.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>448, 17</value>
+  </metadata>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="btnStop.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -132,25 +144,19 @@
   <data name="btnInfo.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJMSURBVFhH1Vc9TxtBFHRACkUKREEVKZUlJAt/W0pA1Ink
-        isZKioiGwh0fBRVS6nT8D/5AGqcKoqNOFCcdEhUtDaAws8zJd8u7vbVxsBhpdHe7b97bz7d7pWeHRqOx
-        3G63u+A2eCjyvcs6mU0XtVrtVavV2kOAHwh0C/7L4S1taEuN5JOj1+vNw2m/Xq9feIEKKU2fPuRuPFSr
-        1SU4GKSdTsgBfcltHJrNZhnCoefoMRzSp9yHoZ5PM3jCYeFIaM6jhx3z/Ac9+9zpdFax8L5aNh4HwTUB
-        g74nCBLBP0rqgO8Ty85jX+ZZcNtMsNo3JHfA97FX/4CMYW5R7l1LUMDvcPga8hfQv8ccXxs2D8hY91FT
-        UJIxBSEi6A2e5355iIylsPdgCkVFKMNNm8yYo7SNAuZ2y9DiKYZwB3yH1d/E8wvKxhoBsavwrgE8TCyj
-        DLnKEfAtA0vqgLot3zaC25I7BzzRLKNcYgjrkpfK5fKC1oJpm8NDySdrQHoU8L3o10cw04CoKUiI3l5V
-        KpWXknMLf7DsCpiZgnEWIflNUgd8H3n1MRwtwnG3IXq8K6kDktFPyy7A7DYkUBCdiDD/K5Kx92/8+iIy
-        luQjoFdRqRhb8VISBzTmk2UXImNJPkLsYYTW/5XEAWWbvk2IuYcRAYOo4xi9XpeEmGNyAlHV/p22y6F9
-        HBOxFxJMwy8EPEBDVvG+hrJ9jMyZb2cwfCEheG2C4WyuZAnQq9ldShNoJGZzLU+gNTGbH5M0uG24d5Ws
-        nu7XzAICPP3P6f9DqXQH9m3zFESTfn0AAAAASUVORK5CYII=
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJISURBVFhH1Vc9TxtBFHRACkUKREEVKZUlJAt/W0pA1Ink
+        isZKioiGwh0fBRVS6nT8D/5AGqcKoqNOFCcdEhUtDaAws8zJd8u7vbVxsBhpZN/um/f24+3bu9KzQ6PR
+        WG63211wGzwU+b/LPplNF7Va7VWr1dpDgB8IdAv+y+EtbWhLjeSTo9frzcNpv16vX3iBCilNnz7kbjxU
+        q9UlOBiknU7IAX3JbRyazWYZwqHn6DEc0qfch6GZTzN4wmHhSmjPo5cd+/wHM/vc6XRWkXhfLRuPg2BO
+        wKDvCYJE8I+SOuD5xLLz2Jd5Fjw2E2T7huQOeD72+h+QMcwjyrNrCQr4HQ5fQ/4C+vflcvnasHlAxrqP
+        moKKjCkIsVKp3OD33G8PkbEU9h4soegIVbhpkxVzVLbRwNpuGVo8xRLugO+Q/U38fkHbWCsgdhXeDYCX
+        iWWUIbMcAd8ysKQO6NvybSO4LblzwBvNMsollrAueQnJt6BcMG1zeCj5ZANIrwKeF/3+CGYGELUFCTHb
+        K/Cl5DzCHyy7Ama2YJwkJL9J6oDnI68/hqMkHPcYYsa7kjqgGP207ALMHkMCDdGFCPu/Ihln/8bvLyJj
+        ST4CZhVVinEULyVxwGA+WXYhMpbkI8ReRhj9X0kc0Lbp24SYexkRMIi6jjHrdUmIORYnEF3t32m7HNrX
+        MRH7QoJt+IWABxjIKv6voW0fK3Pm2xkMv5AQM30lS4BZze6lNIFWYjav5QmUE7P5MEmDx4ZnV8Xq6T7N
+        LCDA03+c/j+USnfprPLeP3UUOwAAAABJRU5ErkJggg==
 </value>
   </data>
-  <metadata name="timerTela.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>122, 17</value>
-  </metadata>
-  <metadata name="saveFileDialog.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>224, 17</value>
-  </metadata>
   <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>66</value>
   </metadata>
