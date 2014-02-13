@@ -621,8 +621,8 @@
     <comment>Options</comment>
   </data>
   <data name="Con_Between10_1000" xml:space="preserve">
-    <value>Between 10 - 1000 ms</value>
-    <comment>Between 10 - 1000 ms</comment>
+    <value>Between 10 - 2500 ms</value>
+    <comment>Between 10 - 2500 ms</comment>
   </data>
   <data name="Con_DesiredFrameDelay" xml:space="preserve">
     <value>Type your Desired Frame Delay:</value>
