@@ -25,5 +25,19 @@ namespace ScreenToGif.Windows
         {
             InitializeComponent();
         }
+
+        public Editor(int width, int height, Brush brush)
+        {
+            InitializeComponent();
+
+            //TODO: New animation logic.
+        }
+
+        public Editor(List<string> recording)
+        {
+            InitializeComponent();
+
+            //TODO: Recording logic.
+        }
     }
 }
