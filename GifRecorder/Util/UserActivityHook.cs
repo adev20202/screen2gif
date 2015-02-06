@@ -703,11 +703,11 @@ namespace ScreenToGif.Util
 
                 //Generate event 
                 var e = new MouseEventArgs(
-                                                   button,
-                                                   clickCount,
-                                                   mouseHookStruct.pt.x,
-                                                   mouseHookStruct.pt.y,
-                                                   mouseDelta);
+                                            button,
+                                            clickCount,
+                                            mouseHookStruct.pt.x,
+                                            mouseHookStruct.pt.y,
+                                            mouseDelta);
                 //Raise it
                 OnMouseActivity(this, e);
             }
@@ -744,56 +744,63 @@ namespace ScreenToGif.Util
         {
             //indicates if any of underlaing events set e.Handled flag
             bool handled = false;
+            
             //it was ok and someone listens to events
             if ((nCode >= 0) && (KeyDown != null || KeyUp != null || KeyPress != null))
             {
-                //read structure KeyboardHookStruct at lParam
+                //Read structure KeyboardHookStruct at lParam
                 var myKeyboardHookStruct = (KeyboardHookStruct)Marshal.PtrToStructure(lParam, typeof(KeyboardHookStruct));
                 
-                //raise KeyDown
                 if (KeyDown != null && (wParam == WM_KEYDOWN || wParam == WM_SYSKEYDOWN))
                 {
+                    #region Raise KeyDown
+
                     var keyData = (Keys)myKeyboardHookStruct.vkCode;
                     var e = new KeyEventArgs(keyData);
                     KeyDown(this, e);
                     handled = handled || e.Handled;
+
+                    #endregion
                 }
 
-                // raise KeyPress
                 if (KeyPress != null && wParam == WM_KEYDOWN)
                 {
+                    #region Raise KeyPress
+
                     bool isDownShift = ((GetKeyState(VK_SHIFT) & 0x80) == 0x80 ? true : false);
                     bool isDownCapslock = (GetKeyState(VK_CAPITAL) != 0 ? true : false);
 
                     var keyState = new byte[256];
                     GetKeyboardState(keyState);
                     var inBuffer = new byte[2];
-                    if (ToAscii(myKeyboardHookStruct.vkCode,
-                              myKeyboardHookStruct.scanCode,
-                              keyState,
-                              inBuffer,
-                              myKeyboardHookStruct.flags) == 1)
+                    
+                    if (ToAscii(myKeyboardHookStruct.vkCode, myKeyboardHookStruct.scanCode, keyState, inBuffer, myKeyboardHookStruct.flags) == 1)
                     {
                         var key = (char)inBuffer[0];
-                        if ((isDownCapslock ^ isDownShift) && Char.IsLetter(key)) key = Char.ToUpper(key);
+                        if ((isDownCapslock ^ isDownShift) && Char.IsLetter(key)) 
+                            key = Char.ToUpper(key);
                         var e = new KeyPressEventArgs(key);
                         KeyPress(this, e);
                         handled = handled || e.Handled;
                     }
+
+                    #endregion
                 }
 
-                // raise KeyUp
                 if (KeyUp != null && (wParam == WM_KEYUP || wParam == WM_SYSKEYUP))
                 {
+                    #region Raise KeyUp
+
                     var keyData = (Keys)myKeyboardHookStruct.vkCode;
                     var e = new KeyEventArgs(keyData);
                     KeyUp(this, e);
                     handled = handled || e.Handled;
-                }
 
+                    #endregion
+                }
             }
 
-            //if event handled in application do not handoff to other listeners
+            //If event handled in application do not handoff to other listeners
             if (handled)
                 return 1;
             else
