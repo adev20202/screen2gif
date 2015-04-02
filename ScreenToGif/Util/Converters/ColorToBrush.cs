@@ -29,12 +29,12 @@ namespace ScreenToGif.Util.Converters
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            var parameterString = parameter as string;
+            var brush = value as SolidColorBrush;
 
-            if (parameterString == null || value.Equals(false))
+            if (brush == null)
                 return DependencyProperty.UnsetValue;
 
-            return parameter;
+            return brush.Color;
         }
     }
 }
