@@ -22,7 +22,7 @@ namespace ScreenToGif.Controls
         /// <summary>
         /// The Image of the button.
         /// </summary>
-        [Description("The Image of the button.")]
+        [Description("The Image of the button."), Category("Common")]
         public UIElement Child
         {
             get { return (UIElement)GetValue(ChildProperty); }
@@ -32,7 +32,7 @@ namespace ScreenToGif.Controls
         /// <summary>
         /// The text of the button.
         /// </summary>
-        [Description("The text of the button.")]
+        [Description("The text of the button."), Category("Common")]
         public string Text
         {
             get { return (string)GetValue(TextProperty); }
@@ -42,7 +42,7 @@ namespace ScreenToGif.Controls
         /// <summary>
         /// The maximum size of the image.
         /// </summary>
-        [Description("The maximum size of the image.")]
+        [Description("The maximum size of the image."), Category("Common")]
         public double MaxSize
         {
             get { return (double)GetValue(MaxSizeProperty); }
