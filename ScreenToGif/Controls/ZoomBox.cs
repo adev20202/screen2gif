@@ -16,6 +16,7 @@ namespace ScreenToGif.Controls
     /// http://www.codeproject.com/Articles/97871/WPF-simple-zoom-and-drag-support-in-a-ScrollViewer
     /// http://www.codeproject.com/Articles/85603/A-WPF-custom-control-for-zooming-and-panning
     /// </summary>
+    [TemplatePart(Name = "ScrollViewer", Type = typeof(ScrollViewer))]
     public class ZoomBox : Control
     {
         #region Variables
@@ -99,10 +100,9 @@ namespace ScreenToGif.Controls
         {
             base.OnApplyTemplate();
 
-            _scrollViewer = Template.FindName("ScrollViewer", this) as ScrollViewer;
-            _scaleTransform = Template.FindName("ScaleTransform", this) as ScaleTransform;
-            _grid = Template.FindName("Grid", this) as Grid;
-            //_image = Template.FindName("ImageControl", this) as Image;
+            _scrollViewer = GetTemplateChild("ScrollViewer") as ScrollViewer;
+            _scaleTransform = GetTemplateChild("ScaleTransform") as ScaleTransform;
+            _grid = GetTemplateChild("Grid") as Grid;
 
             if (_scrollViewer != null)
             {
@@ -301,6 +301,15 @@ namespace ScreenToGif.Controls
         public void Clear()
         {
             ImageSource = null;
+        }
+
+        /// <summary>
+        /// Gets the ScrollViewer.
+        /// </summary>
+        /// <returns>A ScrollViewer.</returns>
+        public ScrollViewer GetScrollViewer()
+        {
+            return _scrollViewer;
         }
     }
 }
