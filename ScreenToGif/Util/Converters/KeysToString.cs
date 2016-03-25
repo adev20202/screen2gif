@@ -14,10 +14,7 @@ namespace ScreenToGif.Util.Converters
         {
             var keys = value as System.Windows.Forms.Keys?;
 
-            if (!keys.HasValue)
-                return null;
-
-            return keys.Value.ToString();
+            return keys?.ToString();
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
