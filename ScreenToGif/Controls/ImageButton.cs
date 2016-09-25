@@ -1,5 +1,4 @@
-﻿using System;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -12,23 +11,21 @@ namespace ScreenToGif.Controls
     {
         #region Variables
 
-        public readonly static DependencyProperty ChildProperty;
-        public readonly static DependencyProperty TextProperty;
-        public readonly static DependencyProperty MaxSizeProperty;
+        public static readonly DependencyProperty TextProperty = DependencyProperty.Register("Text", typeof(string), typeof(ImageButton), new FrameworkPropertyMetadata("Button"));
+
+        public static readonly DependencyProperty MaxSizeProperty = DependencyProperty.Register("MaxSize", typeof(double), typeof(ImageButton), new FrameworkPropertyMetadata(26.0));
+
+        public static readonly DependencyProperty KeyGestureProperty = DependencyProperty.Register("KeyGesture", typeof(string), typeof(ImageButton), new FrameworkPropertyMetadata(""));
+
+        /// <summary> 
+        /// DependencyProperty for <see cref="TextWrapping" /> property.
+        /// </summary>
+        public static readonly DependencyProperty TextWrappingProperty = DependencyProperty.Register("TextWrapping", typeof(TextWrapping), typeof(ImageButton), 
+            new FrameworkPropertyMetadata(TextWrapping.NoWrap, FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender));
 
         #endregion
 
         #region Properties
-
-        /// <summary>
-        /// The Image of the button.
-        /// </summary>
-        [Description("The Image of the button."), Category("Common")]
-        public UIElement Child
-        {
-            get { return (UIElement)GetValue(ChildProperty); }
-            set { SetCurrentValue(ChildProperty, value); }
-        }
 
         /// <summary>
         /// The text of the button.
@@ -50,15 +47,31 @@ namespace ScreenToGif.Controls
             set { SetCurrentValue(MaxSizeProperty, value); }
         }
 
+        /// <summary>
+        /// The KeyGesture of the button.
+        /// </summary>
+        [Description("The KeyGesture of the button."), Category("Common")]
+        public string KeyGesture
+        {
+            get { return (string)GetValue(KeyGestureProperty); }
+            set { SetCurrentValue(KeyGestureProperty, value); }
+        }
+
+        /// <summary>
+        /// The TextWrapping property controls whether or not text wraps 
+        /// when it reaches the flow edge of its containing block box. 
+        /// </summary>
+        public TextWrapping TextWrapping
+        {
+            get { return (TextWrapping)GetValue(TextWrappingProperty); }
+            set { SetValue(TextWrappingProperty, value); }
+        }
+
         #endregion
 
         static ImageButton()
         {
             DefaultStyleKeyProperty.OverrideMetadata(typeof(ImageButton), new FrameworkPropertyMetadata(typeof(ImageButton)));
-
-            ChildProperty = DependencyProperty.Register("Child", typeof(UIElement), typeof(ImageButton), new FrameworkPropertyMetadata());
-            TextProperty = DependencyProperty.Register("Text", typeof(string), typeof(ImageButton), new FrameworkPropertyMetadata("Button"));
-            MaxSizeProperty = DependencyProperty.Register("MaxSize", typeof(double), typeof(ImageButton), new FrameworkPropertyMetadata(26.0));
         }
     }
 }
