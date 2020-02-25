@@ -69,6 +69,21 @@ namespace ScreenToGif.Controls
         private TextBlock _sizeTextBlock;
 
         /// <summary>
+        /// The grid that holds the sizing controls.
+        /// </summary>
+        private Grid _rectGrid;
+
+        /// <summary>
+        /// The button that closes the sizing widget.
+        /// </summary>
+        private ImageButton _closeRectButton;
+
+        /// <summary>
+        /// The grid that enables the movement of the sizing widget.
+        /// </summary>
+        private Grid _moveSizeWidgetGrid;
+
+        /// <summary>
         /// The start point for the drag operation.
         /// </summary>
         private Point _startPoint;
@@ -106,23 +121,25 @@ namespace ScreenToGif.Controls
 
         #region Dependency Properties
 
-        public static readonly DependencyProperty IsPickingRegionProperty = DependencyProperty.Register("IsPickingRegion", typeof(bool), typeof(SelectControl), new PropertyMetadata(true));
+        public static readonly DependencyProperty IsPickingRegionProperty = DependencyProperty.Register(nameof(IsPickingRegion), typeof(bool), typeof(SelectControl), new PropertyMetadata(true));
 
-        public static readonly DependencyProperty SelectedProperty = DependencyProperty.Register("Selected", typeof(Rect), typeof(SelectControl), new PropertyMetadata(Rect.Empty, Selected_PropertyChanged));
+        public static readonly DependencyProperty SelectedProperty = DependencyProperty.Register(nameof(Selected), typeof(Rect), typeof(SelectControl), new PropertyMetadata(Rect.Empty, Selected_PropertyChanged));
 
-        public static readonly DependencyProperty NonExpandedSelectionProperty = DependencyProperty.Register("NonExpandedSelection", typeof(Rect), typeof(SelectControl), new PropertyMetadata(Rect.Empty));
+        public static readonly DependencyProperty NonExpandedSelectionProperty = DependencyProperty.Register(nameof(NonExpandedSelection), typeof(Rect), typeof(SelectControl), new PropertyMetadata(Rect.Empty));
 
-        public static readonly DependencyProperty FinishedSelectionProperty = DependencyProperty.Register("FinishedSelection", typeof(bool), typeof(SelectControl), new PropertyMetadata(false));
+        public static readonly DependencyProperty FinishedSelectionProperty = DependencyProperty.Register(nameof(FinishedSelection), typeof(bool), typeof(SelectControl), new PropertyMetadata(false));
 
-        public static readonly DependencyProperty ModeProperty = DependencyProperty.Register("Mode", typeof(ModeType), typeof(SelectControl), new PropertyMetadata(ModeType.Region, Mode_Changed));
+        public static readonly DependencyProperty ModeProperty = DependencyProperty.Register(nameof(Mode), typeof(ModeType), typeof(SelectControl), new PropertyMetadata(ModeType.Region, Mode_Changed));
 
-        public static readonly DependencyProperty ScaleProperty = DependencyProperty.Register("Scale", typeof(double), typeof(SelectControl), new PropertyMetadata(1d, Mode_Changed));
+        public static readonly DependencyProperty ScaleProperty = DependencyProperty.Register(nameof(Scale), typeof(double), typeof(SelectControl), new PropertyMetadata(1d, Mode_Changed));
 
-        public static readonly DependencyProperty EmbeddedModeProperty = DependencyProperty.Register("EmbeddedMode", typeof(bool), typeof(SelectControl), new PropertyMetadata(false));
+        public static readonly DependencyProperty EmbeddedModeProperty = DependencyProperty.Register(nameof(EmbeddedMode), typeof(bool), typeof(SelectControl), new PropertyMetadata(false));
 
-        public static readonly RoutedEvent SelectionAcceptedEvent = EventManager.RegisterRoutedEvent("SelectionAccepted", RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(SelectControl));
+        public static readonly RoutedEvent SelectionAcceptedEvent = EventManager.RegisterRoutedEvent(nameof(SelectionAccepted), RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(SelectControl));
+        
+        public static readonly RoutedEvent SelectionChangedEvent = EventManager.RegisterRoutedEvent(nameof(SelectionChanged), RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(SelectControl));
 
-        public static readonly RoutedEvent SelectionCanceledEvent = EventManager.RegisterRoutedEvent("SelectionCanceled", RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(SelectControl));
+        public static readonly RoutedEvent SelectionCanceledEvent = EventManager.RegisterRoutedEvent(nameof(SelectionCanceled), RoutingStrategy.Bubble, typeof(RoutedEventHandler), typeof(SelectControl));
 
         #endregion
 
@@ -177,6 +194,12 @@ namespace ScreenToGif.Controls
             remove => RemoveHandler(SelectionAcceptedEvent, value);
         }
 
+        public event RoutedEventHandler SelectionChanged
+        {
+            add => AddHandler(SelectionChangedEvent, value);
+            remove => RemoveHandler(SelectionChangedEvent, value);
+        }
+
         public event RoutedEventHandler SelectionCanceled
         {
             add => AddHandler(SelectionCanceledEvent, value);
@@ -218,6 +241,9 @@ namespace ScreenToGif.Controls
             _croppedImage = Template.FindName("CroppedImage", this) as Image;
             _zoomTextBlock = Template.FindName("ZoomTextBlock", this) as TextBlock;
             _sizeTextBlock = Template.FindName("SizeTextBlock", this) as TextBlock;
+            //_rectGrid = Template.FindName("RectGrid", this) as Grid;
+            //_closeRectButton = Template.FindName("CloseSizeWidgetButton", this) as ImageButton;
+            //_moveSizeWidgetGrid = Template.FindName("MoveSizeWidgetGrid", this) as Grid;
 
             //if (_topLeft == null || _topRight == null || _bottomLeft == null || _bottomRight == null ||
             //    _top == null || _bottom == null || _left == null || _right == null || _rectangle == null || _mainCanvas == null || _zoomGrid == null || _croppedImage == null)
@@ -250,6 +276,14 @@ namespace ScreenToGif.Controls
             _acceptButton.Click += (sender, e) => { Accept(); };
             _retryButton.Click += (sender, e) => { Retry(); };
             _cancelButton.Click += (sender, e) => { Cancel(); };
+
+            //Enable sizing controls.
+            //if (!EmbeddedMode)
+            //{
+            //    _sizeTextBlock.PreviewMouseLeftButtonDown += SizeTextBlock_MouseUp;
+            //    _sizeTextBlock.IsHitTestVisible = true;
+            //    _sizeTextBlock.Cursor = Cursors.Hand;
+            //}
 
             Monitors = Monitor.AllMonitorsScaled(Scale, true);
         }
@@ -734,9 +768,9 @@ namespace ScreenToGif.Controls
                         }
 
                         if (Selected.Width > Selected.Height && canBottomLeft)
-                            goto case 2; //Bottom left.
-                        else
                             goto case 1; //Top right.
+                        else
+                            goto case 2; //Bottom left.
                 }
             }
 
@@ -848,6 +882,14 @@ namespace ScreenToGif.Controls
                 return;
 
             RaiseEvent(new RoutedEventArgs(SelectionAcceptedEvent));
+        }
+
+        public void RaiseChangedEvent()
+        {
+            if (SelectionChangedEvent == null || !IsLoaded)
+                return;
+
+            RaiseEvent(new RoutedEventArgs(SelectionChangedEvent));
         }
 
         public void RaiseCanceledEvent()
@@ -1181,6 +1223,8 @@ namespace ScreenToGif.Controls
             }
 
             control.NonExpandedSelection = new Rect(control.Selected.TopLeft, control.Selected.Size).Scale(control.Scale).Offset(rounded);
+
+            control.RaiseChangedEvent(); //Check if makes sense.
         }
 
         private static void Mode_Changed(DependencyObject o, DependencyPropertyChangedEventArgs e)
@@ -1204,6 +1248,8 @@ namespace ScreenToGif.Controls
             AdjustStatusControls();
             DetectBlindSpots();
             AdjustInfo();
+
+            RaiseChangedEvent(); //Check if makes sense.
 
             e.Handled = true;
         }
@@ -1267,6 +1313,12 @@ namespace ScreenToGif.Controls
             AdjustInfo(point);
 
             e.Handled = true;
+        }
+
+        private void SizeTextBlock_MouseUp(object sender, MouseButtonEventArgs e)
+        {
+            //Open dialog asking for left/top/width/height.
+            _rectGrid.Visibility = Visibility.Visible;
         }
 
         ///<summary>
